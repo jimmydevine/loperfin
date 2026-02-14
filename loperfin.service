@@ -1,0 +1,15 @@
+[Unit]
+Description=Loperfin - Local Personal Finance Backend
+After=network.target mysql.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h/.local/share/loperfin
+ExecStart=%h/.local/bin/loperfin
+Restart=on-failure
+RestartSec=5
+Environment=RUST_LOG=loperfin=info
+Environment=LOPERFIN_CONFIG=%h/.local/etc/loperfin/config.toml
+
+[Install]
+WantedBy=default.target

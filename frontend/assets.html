@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loperfin - Assets</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="app-layout">
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h1>Loperfin</h1>
+            <div class="user-name" id="user-name"></div>
+        </div>
+        <div class="sidebar-nav">
+            <a href="/dashboard">Dashboard</a>
+            <div id="sidebar-accounts"></div>
+            <a href="/assets" class="active">Assets</a>
+            <div class="sidebar-section-label">Spending</div>
+            <a href="/spending/historical" class="sidebar-sub-link">Historical</a>
+            <a href="/spending/category" class="sidebar-sub-link">Category</a>
+            <a href="/spending/projected" class="sidebar-sub-link">Projected</a>
+            <a href="/recurring">Recurring</a>
+            <a href="/budgets">Budgets</a>
+            <a href="/settings">Settings</a>
+        </div>
+        <div class="sidebar-footer">
+            <a href="#" id="logout-link">Log Out</a>
+        </div>
+    </nav>
+
+    <main class="main-content main-content-wide">
+        <div class="account-header">
+            <h2>Assets</h2>
+            <button class="btn btn-primary" id="add-asset-btn" style="width:auto">Add Asset</button>
+        </div>
+
+        <div id="asset-msg" class="message"></div>
+
+        <div class="card" id="asset-form-card" style="display:none; max-width:500px; margin-bottom:24px">
+            <div class="section-title">Add Asset</div>
+            <form id="asset-form">
+                <div class="form-group">
+                    <label for="asset-name">Name</label>
+                    <input type="text" id="asset-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="asset-type">Type</label>
+                    <select id="asset-type">
+                        <option value="property">Property</option>
+                        <option value="automobile">Automobile</option>
+                    </select>
+                </div>
+
+                <div id="property-fields">
+                    <div class="form-group">
+                        <label for="prop-address">Address</label>
+                        <input type="text" id="prop-address">
+                    </div>
+                    <div class="form-group">
+                        <label for="prop-city">City</label>
+                        <input type="text" id="prop-city">
+                    </div>
+                    <div class="form-group">
+                        <label for="prop-state">State</label>
+                        <input type="text" id="prop-state" maxlength="2" placeholder="TX">
+                    </div>
+                    <div class="form-group">
+                        <label for="prop-zip">ZIP</label>
+                        <input type="text" id="prop-zip" maxlength="10">
+                    </div>
+                </div>
+
+                <div id="auto-fields" style="display:none">
+                    <div class="form-group">
+                        <label for="auto-vin">VIN</label>
+                        <div style="display:flex; gap:8px">
+                            <input type="text" id="auto-vin" maxlength="17" style="flex:1">
+                            <button type="button" class="btn btn-primary" id="decode-vin-btn" style="width:auto">Decode</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="auto-year">Year</label>
+                        <select id="auto-year">
+                            <option value="">Select year...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="auto-make">Make</label>
+                        <input type="text" id="auto-make" list="make-list" placeholder="Start typing...">
+                        <datalist id="make-list"></datalist>
+                    </div>
+                    <div class="form-group">
+                        <label for="auto-model">Model</label>
+                        <input type="text" id="auto-model" list="model-list" placeholder="Select make and year first">
+                        <datalist id="model-list"></datalist>
+                    </div>
+                    <div class="form-group">
+                        <label for="auto-trim">Trim</label>
+                        <input type="text" id="auto-trim">
+                    </div>
+                    <div class="form-group">
+                        <label for="auto-mileage">Mileage</label>
+                        <input type="number" id="auto-mileage" min="0">
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:8px; margin-top:16px">
+                    <button type="submit" class="btn btn-primary" id="save-asset-btn" style="width:auto">Save Asset</button>
+                    <button type="button" class="btn" id="cancel-asset-btn" style="width:auto; background:var(--border); color:var(--text)">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+        <table class="transaction-table" id="assets-table" style="display:none">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th class="amount-col">Value</th>
+                    <th class="amount-col">Range</th>
+                    <th>Last Valued</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody id="assets-body"></tbody>
+        </table>
+        <div id="no-assets" class="no-accounts" style="display:none">
+            No assets tracked yet. Click "Add Asset" to get started.
+        </div>
+    </main>
+
+    <script src="/js/config.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/sidebar.js"></script>
+    <script src="/js/assets.js"></script>
+</body>
+</html>

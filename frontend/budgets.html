@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loperfin - Budgets</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="app-layout">
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h1>Loperfin</h1>
+            <div class="user-name" id="user-name"></div>
+        </div>
+        <div class="sidebar-nav">
+            <a href="/dashboard">Dashboard</a>
+            <div id="sidebar-accounts"></div>
+            <a href="/assets">Assets</a>
+            <div class="sidebar-section-label">Spending</div>
+            <a href="/spending/historical" class="sidebar-sub-link">Historical</a>
+            <a href="/spending/category" class="sidebar-sub-link">Category</a>
+            <a href="/spending/projected" class="sidebar-sub-link">Projected</a>
+            <a href="/recurring">Recurring</a>
+            <a href="/budgets" class="active">Budgets</a>
+            <a href="/settings">Settings</a>
+        </div>
+        <div class="sidebar-footer">
+            <a href="#" id="logout-link">Log Out</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="account-header">
+            <h2>Budgets</h2>
+            <button class="btn btn-primary" id="add-budget-btn" style="width:auto">Add Budget</button>
+        </div>
+        <div id="budget-msg" class="message"></div>
+        <div id="add-budget-form" style="display:none; margin-bottom:20px">
+            <div class="form-card">
+                <div class="form-group">
+                    <label for="budget-category">Category</label>
+                    <select id="budget-category" class="form-input">
+                        <option value="">Select a category...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="budget-amount">Monthly Amount ($)</label>
+                    <input type="number" id="budget-amount" class="form-input" step="0.01" min="0.01" placeholder="0.00">
+                </div>
+                <div style="display:flex; gap:8px">
+                    <button class="btn btn-primary" id="save-budget-btn" style="width:auto; padding:6px 16px">Save</button>
+                    <button class="btn" id="cancel-budget-btn" style="width:auto; padding:6px 16px; background:var(--border); color:var(--text)">Cancel</button>
+                </div>
+            </div>
+        </div>
+        <table class="transaction-table" id="budget-table" style="display:none">
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th class="amount-col">Budget Amount</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody id="budget-body"></tbody>
+            <tfoot id="budget-footer"></tfoot>
+        </table>
+        <div id="no-budgets" class="no-accounts" style="display:none">
+            No budgets set. Click "Add Budget" to create one.
+        </div>
+    </main>
+
+    <script src="/js/config.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/sidebar.js"></script>
+    <script src="/js/budgets.js"></script>
+</body>
+</html>

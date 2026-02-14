@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loperfin - Account</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="app-layout">
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h1>Loperfin</h1>
+            <div class="user-name" id="user-name"></div>
+        </div>
+        <div class="sidebar-nav">
+            <a href="/dashboard">Dashboard</a>
+            <div id="sidebar-accounts"></div>
+            <a href="/assets">Assets</a>
+            <div class="sidebar-section-label">Spending</div>
+            <a href="/spending/historical" class="sidebar-sub-link">Historical</a>
+            <a href="/spending/category" class="sidebar-sub-link">Category</a>
+            <a href="/spending/projected" class="sidebar-sub-link">Projected</a>
+            <a href="/recurring">Recurring</a>
+            <a href="/budgets">Budgets</a>
+            <a href="/settings">Settings</a>
+        </div>
+        <div class="sidebar-footer">
+            <a href="#" id="logout-link">Log Out</a>
+        </div>
+    </nav>
+
+    <main class="main-content main-content-wide">
+        <div class="account-header">
+            <div>
+                <h2 id="account-title">Account</h2>
+                <div id="account-balance" class="account-balance"></div>
+            </div>
+            <div class="account-header-right">
+                <div id="last-synced" class="last-synced"></div>
+                <button class="btn btn-primary" id="import-csv-btn" style="width:auto">Import CSV</button>
+                <input type="file" id="csv-file-input" accept=".csv" style="display:none">
+            </div>
+        </div>
+
+        <div id="import-section" style="display:none">
+            <div class="card import-card">
+                <div class="section-title" style="margin-top:0">Column Mapping</div>
+                <div id="import-msg" class="message"></div>
+                <div class="import-mappings" id="mapping-fields"></div>
+                <div class="import-options">
+                    <label><input type="checkbox" id="has-header" checked> First row is a header</label>
+                    <label><input type="checkbox" id="negate-amounts"> Negate amounts</label>
+                </div>
+                <div class="section-title">Preview</div>
+                <table class="transaction-table">
+                    <thead id="preview-head"></thead>
+                    <tbody id="preview-body"></tbody>
+                </table>
+                <div class="import-actions">
+                    <button class="btn btn-primary" id="do-import-btn" style="width:auto">Import</button>
+                    <button class="btn btn-cancel" id="cancel-import-btn" style="width:auto">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="transaction-container">
+            <div class="filter-bar">
+                <input type="text" id="filter-search" placeholder="Search description...">
+                <select id="filter-category"><option value="">All Categories</option></select>
+                <input type="date" id="filter-date-from">
+                <input type="date" id="filter-date-to">
+                <button class="btn-clear-filters" id="clear-filters" style="display:none">Clear</button>
+            </div>
+            <table class="transaction-table">
+                <thead>
+                    <tr>
+                        <th class="sortable active" data-sort="posted_at">Date <span class="sort-arrow">&#9660;</span></th>
+                        <th class="sortable" data-sort="description">Description <span class="sort-arrow"></span></th>
+                        <th class="sortable" data-sort="payee">Payee <span class="sort-arrow"></span></th>
+                        <th class="sortable" data-sort="category">Category <span class="sort-arrow"></span></th>
+                        <th class="sortable amount-col" data-sort="amount">Amount <span class="sort-arrow"></span></th>
+                        <th class="action-col"></th>
+                    </tr>
+                </thead>
+                <tbody id="transaction-body">
+                    <tr><td colspan="6" class="loading-msg">Loading...</td></tr>
+                </tbody>
+            </table>
+            <div id="pagination" class="pagination"></div>
+        </div>
+    </main>
+
+    <script src="/js/config.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/sidebar.js"></script>
+    <script src="/js/account.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loperfin - Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="app-layout">
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h1>Loperfin</h1>
+            <div class="user-name" id="user-name"></div>
+        </div>
+        <div class="sidebar-nav">
+            <a href="/dashboard" class="active">Dashboard</a>
+            <div id="sidebar-accounts"></div>
+            <a href="/assets">Assets</a>
+            <div class="sidebar-section-label">Spending</div>
+            <a href="/spending/historical" class="sidebar-sub-link">Historical</a>
+            <a href="/spending/category" class="sidebar-sub-link">Category</a>
+            <a href="/spending/projected" class="sidebar-sub-link">Projected</a>
+            <a href="/recurring">Recurring</a>
+            <a href="/budgets">Budgets</a>
+            <a href="/settings">Settings</a>
+        </div>
+        <div class="sidebar-footer">
+            <a href="#" id="logout-link">Log Out</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <h2>Dashboard</h2>
+
+        <div class="card" id="net-worth-card" style="display:none">
+            <div class="net-worth-label">Net Worth</div>
+            <div class="net-worth-value" id="net-worth-value"></div>
+            <div class="net-worth-chart" id="net-worth-chart"></div>
+            <div class="net-worth-legend" id="net-worth-legend"></div>
+        </div>
+    </main>
+
+    <script src="/js/config.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/sidebar.js"></script>
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

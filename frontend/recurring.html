@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loperfin - Recurring Transactions</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="app-layout">
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h1>Loperfin</h1>
+            <div class="user-name" id="user-name"></div>
+        </div>
+        <div class="sidebar-nav">
+            <a href="/dashboard">Dashboard</a>
+            <div id="sidebar-accounts"></div>
+            <a href="/assets">Assets</a>
+            <div class="sidebar-section-label">Spending</div>
+            <a href="/spending/historical" class="sidebar-sub-link">Historical</a>
+            <a href="/spending/category" class="sidebar-sub-link">Category</a>
+            <a href="/spending/projected" class="sidebar-sub-link">Projected</a>
+            <a href="/recurring" class="active">Recurring</a>
+            <a href="/budgets">Budgets</a>
+            <a href="/settings">Settings</a>
+        </div>
+        <div class="sidebar-footer">
+            <a href="#" id="logout-link">Log Out</a>
+        </div>
+    </nav>
+
+    <main class="main-content main-content-wide">
+        <div class="account-header">
+            <h2>Recurring Transactions</h2>
+            <div>
+                <button class="btn btn-primary" id="merge-btn" style="width:auto; display:none">Merge Selected</button>
+                <button class="btn btn-primary" id="detect-btn" style="width:auto">Find Recurring</button>
+            </div>
+        </div>
+        <div id="recurring-msg" class="message"></div>
+        <div class="filter-bar">
+            <label class="filter-toggle"><input type="checkbox" id="hide-stale" checked> Hide stale</label>
+        </div>
+        <table class="transaction-table" id="recurring-table" style="display:none">
+            <thead>
+                <tr>
+                    <th style="width:32px"><input type="checkbox" id="select-all"></th>
+                    <th>Description</th>
+                    <th>Frequency</th>
+                    <th class="amount-col">Min</th>
+                    <th class="amount-col">Max</th>
+                    <th class="amount-col">Average</th>
+                    <th>Last Seen</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody id="recurring-body"></tbody>
+        </table>
+        <div id="no-recurring" class="no-accounts" style="display:none">
+            No recurring transactions found. Click "Find Recurring" to analyze your transactions.
+        </div>
+    </main>
+
+    <script src="/js/config.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/sidebar.js"></script>
+    <script src="/js/recurring.js"></script>
+</body>
+</html>

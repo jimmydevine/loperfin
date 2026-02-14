@@ -1,0 +1,35 @@
+[server]
+host = "127.0.0.1"
+port = 8580
+static_dir = "./frontend"
+
+[database]
+backend = "mysql"
+url = "mysql://loperfin:password@127.0.0.1:3306/loperfin"
+max_connections = 5
+
+[auth]
+jwt_secret = "change-me-to-a-random-string"
+jwt_expiration_hours = 24
+
+[teller]
+application_id = "app_xxx"
+environment = "sandbox"
+certificate_path = "./teller/certificate.pem"
+private_key_path = "./teller/private_key.pem"
+
+[plaid]
+client_id = "your_client_id"
+secret = "your_sandbox_secret"
+environment = "sandbox"
+
+[simplefin]
+access_url = "https://user:pass@beta-bridge.simplefin.org/simplefin"
+
+[smtp]
+host = "smtp.example.com"
+port = 587
+username = "user@example.com"
+password = "smtp-password"
+from_address = "noreply@example.com"
+from_name = "Loperfin"

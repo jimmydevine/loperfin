@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loperfin - Settings</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="app-layout">
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h1>Loperfin</h1>
+            <div class="user-name" id="user-name"></div>
+        </div>
+        <div class="sidebar-nav">
+            <a href="/dashboard">Dashboard</a>
+            <div id="sidebar-accounts"></div>
+            <a href="/assets">Assets</a>
+            <div class="sidebar-section-label">Spending</div>
+            <a href="/spending/historical" class="sidebar-sub-link">Historical</a>
+            <a href="/spending/category" class="sidebar-sub-link">Category</a>
+            <a href="/spending/projected" class="sidebar-sub-link">Projected</a>
+            <a href="/recurring">Recurring</a>
+            <a href="/budgets">Budgets</a>
+            <a href="/settings" class="active">Settings</a>
+        </div>
+        <div class="sidebar-footer">
+            <a href="#" id="logout-link">Log Out</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <h2>Settings</h2>
+
+        <div class="card">
+            <div class="section-title">Connected Accounts</div>
+            <div id="accounts-msg" class="message"></div>
+            <div id="account-list" class="account-list"></div>
+            <div id="connect-buttons"></div>
+
+            <div class="section-title">Theme</div>
+            <div class="form-group">
+                <label for="theme-select">Appearance</label>
+                <select id="theme-select">
+                    <option value="light">Light</option>
+                    <option value="dark">Dark</option>
+                </select>
+            </div>
+
+            <div class="section-title">Profile</div>
+            <div id="profile-msg" class="message"></div>
+            <form id="profile-form">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <button type="submit" class="btn btn-primary" id="profile-btn">Save Profile</button>
+            </form>
+
+            <div class="section-title">Change Password</div>
+            <div id="password-msg" class="message"></div>
+            <form id="password-form">
+                <div class="form-group">
+                    <label for="current-password">Current Password</label>
+                    <input type="password" id="current-password" name="current-password" required autocomplete="current-password">
+                </div>
+                <div class="form-group">
+                    <label for="new-password">New Password</label>
+                    <input type="password" id="new-password" name="new-password" required minlength="8" autocomplete="new-password">
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password">Confirm New Password</label>
+                    <input type="password" id="confirm-password" name="confirm-password" required minlength="8" autocomplete="new-password">
+                </div>
+                <button type="submit" class="btn btn-primary" id="password-btn">Change Password</button>
+            </form>
+        </div>
+    </main>
+
+    <script src="https://cdn.teller.io/connect/connect.js"></script>
+    <script src="https://cdn.plaid.com/link/v2/stable/link-initialize.js"></script>
+    <script src="/js/config.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/sidebar.js"></script>
+    <script src="/js/settings.js"></script>
+</body>
+</html>
